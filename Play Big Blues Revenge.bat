@@ -7,11 +7,9 @@ if "%JAVA%"=="java" if exist "C:\Program Files\Android\Android Studio\jbr\bin\ja
   set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
   set "JAVA=C:\Program Files\Android\Android Studio\jbr\bin\java.exe"
 )
-if not exist "lwjgl3\build\libs\BigBluesRevenge.jar" (
-  echo First run: building the game, this takes a minute...
-  call gradlew.bat lwjgl3:dist
-  if errorlevel 1 goto fail
-)
+echo Building the game (a minute the first time, a few seconds after that)...
+call gradlew.bat -q lwjgl3:dist
+if errorlevel 1 goto fail
 "%JAVA%" -jar "lwjgl3\build\libs\BigBluesRevenge.jar" %*
 if errorlevel 1 goto fail
 exit /b 0

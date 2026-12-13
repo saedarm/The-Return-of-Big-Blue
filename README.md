@@ -230,7 +230,7 @@ Furniture and textures: [Poly Haven](https://polyhaven.com), CC0. 3D model loadi
 
 You need Java 17 or newer (Android Studio and IntelliJ both include one).
 
-**Easiest:** double-click `Play Big Blues Revenge.bat`. The first run builds the game (a minute or two). After that it starts right away.
+**Easiest:** double-click `Play Big Blues Revenge.bat`. It rebuilds the game every time you launch it (a minute or two the first time, a few seconds after that), so pulling new code from GitHub and double-clicking always runs the newest version.
 
 **From a terminal**, in the project folder:
 
