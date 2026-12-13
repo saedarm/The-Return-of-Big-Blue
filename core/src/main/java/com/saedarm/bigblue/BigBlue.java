@@ -712,11 +712,15 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
     static class Beat {
         float dur; float[] bg; String text; String big; Color bigCol; String[] actors; int[] anims;
         int scene; String sound;
+        final ArrayList<String> voices = new ArrayList<>();
+        final ArrayList<Float> voiceAt = new ArrayList<>();
         Beat(float dur, float[] bg, String text, String big, Color bigCol, String[] actors, int[] anims) {
             this.dur = dur; this.bg = bg; this.text = text; this.big = big; this.bigCol = bigCol; this.actors = actors; this.anims = anims;
         }
         Beat scene(int s) { scene = s; return this; }
         Beat snd(String s) { sound = s; return this; }
+        /** play assets/voice/<id>.ogg|wav|mp3 this many seconds into the beat, if the file exists */
+        Beat vo(String id, float at) { voices.add(id); voiceAt.add(at); return this; }
     }
 
     static final int A_BOUNCE = 0, A_SHAKE = 1, A_SLIDE_L = 2, A_SLIDE_R = 3, A_ZOOM = 4, A_CROWD = 5, A_POUNCE = 6, A_FLOAT = 7;
@@ -727,24 +731,25 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
     static final int[] NO_ANIM = {};
 
     final Beat[] beats = {
-            new Beat(4.5f, DUSK, "Thanksgiving night. Juice's house.", null, null, new String[]{"face:2"}, new int[]{A_BOUNCE}),
+            new Beat(4.5f, DUSK, "Thanksgiving night. Juice's house.", null, null, new String[]{"face:2"}, new int[]{A_BOUNCE}).vo("narrator_01", 0.2f),
             new Beat(4.8f, KITCHEN, "Juice owns the finest candy, fresh herbs, and a loaf of Molly's legendary bread.", null, null,
-                    new String[]{"face:2", "stash:0", "stash:1", "spr:loaf"}, new int[]{A_FLOAT, A_BOUNCE, A_BOUNCE, A_BOUNCE}),
-            new Beat(4.5f, KITCHEN, "He has never eaten dessert. Not once. He just... keeps it.", "?", GOLD, new String[]{"face:2"}, new int[]{A_ZOOM}),
+                    new String[]{"face:2", "stash:0", "stash:1", "spr:loaf"}, new int[]{A_FLOAT, A_BOUNCE, A_BOUNCE, A_BOUNCE}).vo("narrator_02", 0.2f),
+            new Beat(4.5f, KITCHEN, "He has never eaten dessert. Not once. He just... keeps it.", "?", GOLD, new String[]{"face:2"}, new int[]{A_ZOOM}).vo("narrator_03", 0.2f),
             new Beat(5f, BLUE, "Out past the county line, in a double-wide lit only by a blue bug zapper...", null, null,
-                    new String[]{"spr:bigblue"}, new int[]{A_SLIDE_L}),
-            new Beat(4.4f, RED_BG, "BIG BLUE. Sunday dress. Curlers in. She was not invited to Thanksgiving.", "NOT INVITED", RED, new String[]{"face:5"}, new int[]{A_SHAKE}).snd("boss"),
-            new Beat(4.4f, NIGHT, "Her husband GARY: \"Don't you worry, baby. I'll get you that bread.\"", null, null, new String[]{"spr:bigblue", "spr:gary"}, new int[]{A_FLOAT, A_BOUNCE}).snd("gary"),
-            new Beat(4.6f, NIGHT, "Gary called every cousin he has. Then their cousins.", null, null, new String[]{"crowd"}, new int[]{A_CROWD}),
+                    new String[]{"spr:bigblue"}, new int[]{A_SLIDE_L}).vo("narrator_04", 0.2f),
+            new Beat(4.4f, RED_BG, "BIG BLUE. Sunday dress. Curlers in. She was not invited to Thanksgiving.", "NOT INVITED", RED, new String[]{"face:5"}, new int[]{A_SHAKE}).snd("boss").vo("narrator_05", 0.5f),
+            new Beat(4.4f, NIGHT, "Her husband GARY: \"Don't you worry, baby. I'll get you that bread.\"", null, null, new String[]{"spr:bigblue", "spr:gary"}, new int[]{A_FLOAT, A_BOUNCE}).snd("gary").vo("gary_01", 0.8f),
+            new Beat(4.6f, NIGHT, "Gary called every cousin he has. Then their cousins.", null, null, new String[]{"crowd"}, new int[]{A_CROWD}).vo("narrator_06", 0.2f),
             // ---- the break-in
-            new Beat(4.2f, NIGHT, "11:48 PM. Juice is counting the candy. Again.", null, null, NONE, NO_ANIM).scene(S_TRUCK).snd("engine"),
+            new Beat(4.2f, NIGHT, "11:48 PM. Juice is counting the candy. Again.", null, null, NONE, NO_ANIM).scene(S_TRUCK).snd("engine").vo("narrator_07", 0.3f),
             new Beat(4.8f, BLACK, "", null, null, NONE, NO_ANIM).scene(S_KNOCK),
-            new Beat(3.6f, RED_BG, "BIG BLUE: \"WHERE'S. THE. BREAD.\"", "WHERE'S THE BREAD?!", RED, new String[]{"face:5"}, new int[]{A_SHAKE}),
-            new Beat(4.8f, BLACK, "Gary got stuck in the window. The cousins did not.", null, null, NONE, NO_ANIM).scene(S_STUCK).snd("gary"),
+            new Beat(3.6f, RED_BG, "BIG BLUE: \"WHERE'S. THE. BREAD.\"", "WHERE'S THE BREAD?!", RED, new String[]{"face:5"}, new int[]{A_SHAKE}).vo("bigblue_01", 0.15f),
+            new Beat(4.8f, BLACK, "Gary got stuck in the window. The cousins did not.   GARY: \"Baby? ...I'm stuck.\"", null, null, NONE, NO_ANIM).scene(S_STUCK).snd("gary").vo("narrator_08", 0.2f).vo("gary_02", 3.2f),
             new Beat(3.8f, KITCHEN, "JUICE: \"Not the candy.\"      MOLLY: \"Batter up.\"", null, null,
-                    new String[]{"face:2", "stash:0", "face:3", "spr:loaf"}, new int[]{A_SHAKE, A_FLOAT, A_BOUNCE, A_POUNCE}),
+                    new String[]{"face:2", "stash:0", "face:3", "spr:loaf"}, new int[]{A_SHAKE, A_FLOAT, A_BOUNCE, A_POUNCE}).vo("juice_01", 0.2f).vo("molly_01", 1.9f),
             // ---- Left 4 Dead huddle
-            new Beat(9.6f, BLACK, "", null, null, NONE, NO_ANIM).scene(S_GROUP),
+            new Beat(9.6f, BLACK, "", null, null, NONE, NO_ANIM).scene(S_GROUP)
+                    .vo("jack_01", 0.4f).vo("sam_01", 2.4f).vo("molly_02", 3.7f).vo("juice_02", 6.3f),
             new Beat(4.5f, BLACK, "", "BIG BLUE'S REVENGE", GOLD, NONE, NO_ANIM),
     };
     int lastBeat = -1, typed;
@@ -770,6 +775,7 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
             if (b.big != null && bi != beats.length - 1 && b.sound == null) sfx.play("boss");
         }
         sceneCues(b.scene, bt);
+        for (int i = 0; i < b.voices.size(); i++) if (cue(bt, b.voiceAt.get(i))) sfx.voice(b.voices.get(i));
         shake = Math.max(0, shake - dt * 1.5f);
         float sx = (MathUtils.random() - 0.5f) * shake * 30, sy = (MathUtils.random() - 0.5f) * shake * 30;
         Gdx.gl.glEnable(GL20.GL_BLEND);

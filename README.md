@@ -159,6 +159,10 @@ The HUD has a minimap (top right): red dots are enemies, window colours go from 
 
 See **[CHARACTERS.md](CHARACTERS.md)**. In short: make a full-body A-pose picture, turn it into a textured model with Hunyuan3D (20 free a day), clean it up in Blender, rig and animate it on Mixamo, name the animations `idle`, `walk`, `run`, `attack`, `death`, and export `bigblue.glb` (or `gary.glb`, `goon.glb`...) into `assets/models/`. The game scales it to the right height, turns it to face where it's walking, and picks the animation from what it's doing. Anything without a model stays a cartoon cutout.
 
+## Voices
+
+The intro cutscene plays voice lines from `assets/voice/` when they're there, and shows only subtitles when they're not. **[VOICES.md](VOICES.md)** has the full script with file names, how to record the four of you on a phone, and how to make Big Blue and Gary with free AI voices.
+
 ## Putting your faces in
 
 Drop photos into `assets/faces/` (or a `faces/` folder next to the jar):
@@ -263,6 +267,7 @@ assets/    sfx/ and music/ (generated), fonts/ (DejaVu Sans Bold, free licence),
 tools/     make_sfx.py (synthesizes every sound and the three music loops),
            fetch_house_assets.py (re-downloads the furniture and textures from Poly Haven)
 CHARACTERS.md   how to build the 3D characters
+VOICES.md       the voice-line script and how to record it
 Dockerfile, fly.toml, .github/workflows/fly-deploy.yml   the Fly.io server
 Play Big Blues Revenge.bat
 ```

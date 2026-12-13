@@ -72,6 +72,27 @@ public class Sfx implements Disposable {
         play(n, v, pan * 0.8f, 0.95f + (float) Math.random() * 0.1f);
     }
 
+    // ---- voice lines: voice/<id>.ogg|.wav|.mp3, loaded the first time they're needed, silent if missing
+    final HashMap<String, Sound> voices = new HashMap<>();
+    public float voiceVolume = 1f;
+
+    public boolean voice(String id) {
+        if (!voices.containsKey(id)) {
+            Sound snd = null;
+            for (String ext : new String[]{".ogg", ".wav", ".mp3"}) {
+                try {
+                    FileHandle f = find("voice/" + id + ext);
+                    if (f != null) { snd = Gdx.audio.newSound(f); break; }
+                } catch (Throwable ignored) {}
+            }
+            voices.put(id, snd);
+        }
+        Sound snd = voices.get(id);
+        if (snd == null) return false;
+        try { snd.play(Math.min(1, voiceVolume * Math.max(volume, 0.6f))); } catch (Throwable ignored) {}
+        return true;
+    }
+
     public void music(String n) { want = n; }
 
     public void update(float dt) {
@@ -96,5 +117,6 @@ public class Sfx implements Disposable {
     public void dispose() {
         for (Sound s : sounds.values()) s.dispose();
         for (Music m : music.values()) m.dispose();
+        for (Sound v : voices.values()) if (v != null) v.dispose();
     }
 }
