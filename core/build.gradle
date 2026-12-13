@@ -1,0 +1,23 @@
+apply plugin: "java-library"
+dependencies {
+    api "com.badlogicgames.gdx:gdx:$gdxVersion"
+    api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
+    api "com.github.mgsx-dev.gdx-gltf:gltf:$gltfVersion"
+}
+// headless server jar (gdx core only)
+tasks.register('serverJar', Jar) {
+    archiveFileName = 'BigBluesRevenge-server.jar'
+    manifest { attributes 'Main-Class': 'com.saedarm.bigblue.Server' }
+    from sourceSets.main.output
+    from { configurations.runtimeClasspath.findAll { it.name.startsWith('gdx-') && !it.name.contains('freetype') }.collect { zipTree(it) } }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+tasks.register('sim', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.saedarm.bigblue.Sim'
+    args = [project.findProperty('runs') ?: '40']
+}
+tasks.register('nettest', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.saedarm.bigblue.NetTest'
+}

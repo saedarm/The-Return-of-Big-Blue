@@ -1,0 +1,6 @@
+**/build
+.gradle
+assets
+tools
+lwjgl3
+*.bat

@@ -1,0 +1,12 @@
+.gradle/
+build/
+**/build/
+.idea/
+*.iml
+.DS_Store
+.lwjgl/
+
+# real photos stay on your own PC (this repo is public)
+assets/faces/*.png
+assets/faces/*.jpg
+assets/faces/*.jpeg
