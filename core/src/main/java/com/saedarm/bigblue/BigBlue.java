@@ -738,18 +738,18 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
             new Beat(5f, BLUE, "Out past the county line, in a double-wide lit only by a blue bug zapper...", null, null,
                     new String[]{"spr:bigblue"}, new int[]{A_SLIDE_L}).vo("narrator_04", 0.2f),
             new Beat(4.4f, RED_BG, "BIG BLUE. Sunday dress. Curlers in. She was not invited to Thanksgiving.", "NOT INVITED", RED, new String[]{"face:5"}, new int[]{A_SHAKE}).snd("boss").vo("narrator_05", 0.5f),
-            new Beat(4.4f, NIGHT, "Her husband GARY: \"Don't you worry, baby. I'll get you that bread.\"", null, null, new String[]{"spr:bigblue", "spr:gary"}, new int[]{A_FLOAT, A_BOUNCE}).snd("gary").vo("gary_01", 0.8f),
+            new Beat(4.6f, NIGHT, "Her husband GARY: \"Don't you worry, baby. I'll get you that bread.\"", null, null, new String[]{"spr:bigblue", "spr:gary"}, new int[]{A_FLOAT, A_BOUNCE}).snd("gary").vo("gary_01", 0.5f),
             new Beat(4.6f, NIGHT, "Gary called every cousin he has. Then their cousins.", null, null, new String[]{"crowd"}, new int[]{A_CROWD}).vo("narrator_06", 0.2f),
             // ---- the break-in
             new Beat(4.2f, NIGHT, "11:48 PM. Juice is counting the candy. Again.", null, null, NONE, NO_ANIM).scene(S_TRUCK).snd("engine").vo("narrator_07", 0.3f),
             new Beat(4.8f, BLACK, "", null, null, NONE, NO_ANIM).scene(S_KNOCK),
             new Beat(3.6f, RED_BG, "BIG BLUE: \"WHERE'S. THE. BREAD.\"", "WHERE'S THE BREAD?!", RED, new String[]{"face:5"}, new int[]{A_SHAKE}).vo("bigblue_01", 0.15f),
-            new Beat(4.8f, BLACK, "Gary got stuck in the window. The cousins did not.   GARY: \"Baby? ...I'm stuck.\"", null, null, NONE, NO_ANIM).scene(S_STUCK).snd("gary").vo("narrator_08", 0.2f).vo("gary_02", 3.2f),
+            new Beat(4.8f, BLACK, "Gary got stuck in the window. The cousins did not.   GARY: \"Baby? ...I'm stuck.\"", null, null, NONE, NO_ANIM).scene(S_STUCK).snd("gary").vo("narrator_08", 0.2f).vo("gary_02", 1.9f),
             new Beat(3.8f, KITCHEN, "JUICE: \"Not the candy.\"      MOLLY: \"Batter up.\"", null, null,
-                    new String[]{"face:2", "stash:0", "face:3", "spr:loaf"}, new int[]{A_SHAKE, A_FLOAT, A_BOUNCE, A_POUNCE}).vo("juice_01", 0.2f).vo("molly_01", 1.9f),
+                    new String[]{"face:2", "stash:0", "face:3", "spr:loaf"}, new int[]{A_SHAKE, A_FLOAT, A_BOUNCE, A_POUNCE}).vo("juice_01", 0.2f).vo("molly_01", 2.5f),
             // ---- Left 4 Dead huddle
-            new Beat(9.6f, BLACK, "", null, null, NONE, NO_ANIM).scene(S_GROUP)
-                    .vo("jack_01", 0.4f).vo("sam_01", 2.4f).vo("molly_02", 3.7f).vo("juice_02", 6.3f),
+            new Beat(14.0f, BLACK, "", null, null, NONE, NO_ANIM).scene(S_GROUP)
+                    .vo("jack_01", 0.4f).vo("sam_01", 4.4f).vo("molly_02", 5.9f).vo("juice_02", 9.6f),
             new Beat(4.5f, BLACK, "", "BIG BLUE'S REVENGE", GOLD, NONE, NO_ANIM),
     };
     int lastBeat = -1, typed;
@@ -834,7 +834,7 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
     // ---- break-in scenes ------------------------------------------------
     static final float KNOCK1 = 0.45f, KNOCK2 = 1.15f, BURST = 2.0f;
     static final float[][] GROUP_LINES = { // start time, character, line
-            {0.4f, JACK}, {2.4f, SAM}, {3.7f, MOLLY}, {6.3f, JUICE}};
+            {0.4f, JACK}, {4.4f, SAM}, {5.9f, MOLLY}, {9.6f, JUICE}};
     static final String[] GROUP_TEXT = {"...So that was Big Blue.", "Welp.",
             "If anyone touches the bread, I'm not reviving them.", "Everybody hydrate. It's gonna be a long night."};
 
@@ -853,8 +853,8 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
                 if (cue(bt, 2.8f)) sfx.play("groan2");
                 break;
             case S_GROUP:
-                if (cue(bt, 6.3f)) sfx.play("reload");
-                if (cue(bt, 8.6f)) sfx.play("round_start");
+                if (cue(bt, 9.6f)) sfx.play("reload");
+                if (cue(bt, 12.0f)) sfx.play("round_start");
                 break;
         }
     }

@@ -50,7 +50,7 @@ Your phone's voice recorder is fine.
 4. **Trim the silence** at the start and end. The game plays the file at the exact moment, so dead air makes the line late.
 5. **Convert to mp3, wav or ogg.** iPhones save `.m4a`, which the game can't play. Audacity (free) opens it: trim, then File > Export > MP3. Any online "m4a to mp3" converter works too.
 
-The huddle lines are timed with these gaps: Jack at 0.4 s, Sam at 2.4 s, Molly at 3.7 s, Juice at 6.3 s. Keep Jack's and Sam's lines under 2 seconds and Molly's under about 2.5. If a take runs long, tell me how long it is and I'll move the timings.
+The huddle is timed to the current ElevenLabs takes: Jack at 0.4 s, Sam at 4.4 s, Molly at 5.9 s, Juice at 9.6 s, in a 14-second scene. If you swap in a longer take, tell me its length and I'll move the timings.
 
 ## Big Blue and Gary: who voices them?
 
