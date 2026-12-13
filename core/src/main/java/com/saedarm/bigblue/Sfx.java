@@ -20,7 +20,7 @@ public class Sfx implements Disposable {
     float fade = 1;
     public float lx, lz, lyaw;
 
-    static final String[] NAMES = {"sling", "nerf", "soaker", "paintball", "blower", "potato", "turkey", "zap", "glitter", "reload",
+    static final String[] NAMES = {"ominous", "sling", "nerf", "soaker", "paintball", "blower", "potato", "turkey", "zap", "glitter", "reload",
             "empty", "melee", "hit", "headshot", "kill", "groan1", "groan2", "groan3", "sugar", "boss", "charge", "gary", "hurt",
             "downed", "revive", "jump", "dead", "board_break", "board_fix", "door", "buy", "nomoney", "perk", "oven", "box_open",
             "box_result", "box_move", "explode", "pu_spawn", "pu_grab", "round_start", "round_end", "loot_stolen", "loot_escaped",

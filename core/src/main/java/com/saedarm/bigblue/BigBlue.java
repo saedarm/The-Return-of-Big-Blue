@@ -531,8 +531,8 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
             }
             if (h.phase != lastPhase) {
                 phaseT = 0;
-                if (h.phase == INTRO) { skipSent = false; sfx.music("intro"); }
-                if (h.phase == PLAYING) sfx.music("game");
+                if (h.phase == INTRO) { skipSent = false; sfx.music(null); }   // silent cutscene; music comes in on the title card
+                if (h.phase == PLAYING) { sfx.music("game"); if (lastPhase == INTRO) sfx.play("ominous"); }
                 if (h.phase == LOBBY) sfx.music("menu");
                 if (h.phase == OVER) onGameOver(h);
                 lastPhase = h.phase;
@@ -750,8 +750,11 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
             // ---- Left 4 Dead huddle
             new Beat(14.0f, BLACK, "", null, null, NONE, NO_ANIM).scene(S_GROUP)
                     .vo("jack_01", 0.4f).vo("sam_01", 4.4f).vo("molly_02", 5.9f).vo("juice_02", 9.6f),
-            new Beat(4.5f, BLACK, "", "BIG BLUE'S REVENGE", GOLD, NONE, NO_ANIM),
+            new Beat(9.5f, BLACK, "", "BIG BLUE'S REVENGE", GOLD, NONE, NO_ANIM),
     };
+    static final String[] TAGLINES = {"Based on a true Thanksgiving.",
+            "No loaves were harmed in the making of this game. Yet.",
+            "Rated H for Hydrate."};
     int lastBeat = -1, typed;
     float prevBt;
 
@@ -769,7 +772,7 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
         float bt = t - acc;
         if (bi != lastBeat) {
             lastBeat = bi; typed = 0; prevBt = -1;
-            if (bi == beats.length - 1) { sfx.play("slam"); shake = 1; }
+            if (bi == beats.length - 1) { sfx.play("slam"); shake = 1; sfx.music("intro"); }
             else sfx.play("whoosh");
             if (b.sound != null) sfx.play(b.sound);
             if (b.big != null && bi != beats.length - 1 && b.sound == null) sfx.play("boss");
@@ -817,6 +820,15 @@ public class BigBlue extends ApplicationAdapter implements InputProcessor {
                 String sub = "Round 1. It's gonna be a long night.";
                 gl.setText(f26, sub);
                 f26.draw(batch, sub, W / 2 - gl.width / 2, H / 2 - 70);
+            }
+            if (bi == beats.length - 1) { // joke taglines fade in under the title
+                for (int i = 0; i < TAGLINES.length; i++) {
+                    float a = MathUtils.clamp((bt - 3.2f - i * 2.2f) * 1.5f, 0, 1);
+                    if (a <= 0) continue;
+                    f18.setColor(0.8f, 0.8f, 0.8f, a);
+                    gl.setText(f18, TAGLINES[i]);
+                    f18.draw(batch, TAGLINES[i], W / 2 - gl.width / 2, H / 2 - 125 - i * 34);
+                }
             }
         }
         // typed caption

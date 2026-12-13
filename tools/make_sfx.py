@@ -245,3 +245,14 @@ save("knock", cat(thud(130), np.zeros(int(0.09 * SR)), thud(120), np.zeros(int(0
 eng = t(3.0)
 rumble = lp(rng.uniform(-1, 1, len(eng)), 180) * 2 + 0.5 * np.sign(np.sin(2 * np.pi * (28 + 6 * np.minimum(eng, 1.5)) * eng))
 save("engine", lp(rumble, 400) * env(len(eng), a=0.3, r=0.8), gain=0.7)
+
+# ominous sting when the game starts: sub boom, dark drone swell, two low bell tolls
+om = t(5.0)
+boom = np.sin(2 * np.pi * np.cumsum(np.linspace(55, 30, len(om))) / SR) * np.exp(-om * 1.6)
+drone = sum(np.sign(np.sin(2 * np.pi * f * om)) for f in (36.7, 36.9, 43.6, 55.1)) / 4
+drone = lp(drone, 260) * np.minimum(1, om / 1.5) * np.exp(-np.maximum(0, om - 3.2) * 1.8) * 0.7
+def bell(f, start):
+    x = np.zeros(len(om)); i = int(start * SR); tt = om[: len(om) - i]
+    x[i:] = sum(a * np.sin(2 * np.pi * f * r * tt) * np.exp(-tt * d) for r, a, d in ((1, 1, 1.1), (2.4, 0.5, 1.8), (3.9, 0.3, 2.6), (5.2, 0.15, 3.5)))
+    return x
+save("ominous", boom * 1.2 + drone + 0.45 * (bell(98, 0.05) + bell(92.5, 2.3)), gain=0.95)

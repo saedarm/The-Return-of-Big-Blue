@@ -25,7 +25,7 @@ public class House {
     public static final int BOARDS = 6;
     public static final float TEAR_TIME = 1.15f, REPAIR_TIME = 0.55f;
     public static final float ENEMY_R = 0.38f, REACH = 1.15f, ATTACK_CD = 1.05f, BASE_HIT = 45f;
-    public static final float BREAK_TIME = 9f, INTRO_TIME = 77f;
+    public static final float BREAK_TIME = 9f, INTRO_TIME = 78f;
     public static final int BOX_COST = 950, OVEN_COST = 5000, LEGO_COST = 400, MOUSE_COST = 750, MAX_TRAPS = 8;
     public static final float POWERUP_CHANCE = 0.03f, POWERUP_LIFE = 25f, POWERUP_TIME = 25f;
 
